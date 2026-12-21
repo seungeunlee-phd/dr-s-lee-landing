@@ -4005,11 +4005,18 @@
     z-index: 1;
   }
 
-  /* Practice offerings block — replaces the dense inline paragraph that used to enumerate three offerings with nested parentheticals. Uses numbered 01/02/03 markers (echoing the hero card's numbered journey pattern) instead of a border-left rule, so this block reads visually distinct from the card-style Selected engagements below it. Each offering gets a short title, a one-line detail, and its own cluster of meta-pills right below, so the reader can scan the three areas and see the relevant tags grouped with the offering they belong to. */
-  .partnership-callout .partner-panel .advisory-offerings {
-    margin: 8px 0 22px;
+  /* Advisory scope — three capability cards matching the brochure's page-1 grid.
+     Each card has an icon top-left + number top-right, then an uppercase name,
+     an italic tagline sitting on a divider, and a four-item bulleted list. The
+     grid collapses to a single column on viewports where three cards would read
+     as a cramped row rather than a scannable set. The previous
+     advisory-offerings block (numbered rows with two pills each) carried only
+     two tags per area and did not match the sent brochure's four-bullet scope
+     per capability; this block closes that gap. */
+  .partnership-callout .partner-panel .advisory-scope {
+    margin: 8px 0 28px;
   }
-  .partnership-callout .partner-panel .advisory-offerings-title {
+  .partnership-callout .partner-panel .advisory-scope-title {
     font-family: var(--sans);
     font-size: 9px;
     font-weight: 700;
@@ -4019,12 +4026,12 @@
     margin: 0 0 12px;
     line-height: 1.4;
   }
-  .partnership-callout .partner-panel .advisory-offerings-title a {
+  .partnership-callout .partner-panel .advisory-scope-title a {
     color: inherit;
     text-decoration: none;
     transition: color 0.15s ease;
   }
-  .partnership-callout .partner-panel .advisory-offerings-title a::after {
+  .partnership-callout .partner-panel .advisory-scope-title a::after {
     content: '\2192';
     display: inline-block;
     margin-left: 8px;
@@ -4032,58 +4039,103 @@
     opacity: 0.7;
     transition: transform 0.15s ease, opacity 0.15s ease;
   }
-  .partnership-callout .partner-panel .advisory-offerings-title a:hover {
+  .partnership-callout .partner-panel .advisory-scope-title a:hover {
     color: #8B9BAE;
   }
-  .partnership-callout .partner-panel .advisory-offerings-title a:hover::after {
+  .partnership-callout .partner-panel .advisory-scope-title a:hover::after {
     opacity: 1;
     transform: translateX(2px);
   }
-  .partnership-callout .partner-panel .advisory-offerings-list {
+  .partnership-callout .partner-panel .advisory-scope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .partnership-callout .partner-panel .advisory-scope-card {
+    background: rgba(139, 155, 174, 0.14);
+    border: 1px solid rgba(139, 155, 174, 0.55);
+    border-radius: 6px;
+    padding: 12px 13px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+  .partnership-callout .partner-panel .advisory-scope-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .partnership-callout .partner-panel .advisory-scope-icon {
+    width: 18px;
+    height: 18px;
+    color: #A5BFD8;
+  }
+  .partnership-callout .partner-panel .advisory-scope-num {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: var(--warm, #C77E5A);
+  }
+  .partnership-callout .partner-panel .advisory-scope-name {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--off-white);
+    line-height: 1.3;
+    margin: 10px 0 4px;
+  }
+  .partnership-callout .partner-panel .advisory-scope-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 11px;
+    color: var(--gold);
+    margin: 0 0 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(139, 155, 174, 0.45);
+    line-height: 1.3;
+  }
+  .partnership-callout .partner-panel .advisory-scope-list {
     list-style: none;
     padding: 0;
     margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    counter-reset: advisory-offering;
   }
-  .partnership-callout .partner-panel .advisory-offering {
-    counter-increment: advisory-offering;
-    display: grid;
-    grid-template-columns: 26px 1fr;
-    column-gap: 12px;
-    row-gap: 0;
-    padding: 0;
-  }
-  .partnership-callout .partner-panel .advisory-offering::before {
-    content: counter(advisory-offering, decimal-leading-zero);
+  .partnership-callout .partner-panel .advisory-scope-list li {
     font-family: var(--sans);
-    font-size: 9.5px;
-    font-weight: 700;
-    letter-spacing: 1.6px;
-    color: #A5BFD8;
-    padding-top: 3px;
-    grid-row: 1 / span 2;
-  }
-  .partnership-callout .partner-panel .advisory-offering-name {
-    grid-column: 2;
-    font-family: var(--sans);
-    font-size: 11.5px;
-    font-weight: 600;
+    font-size: 10px;
     color: var(--cream);
-    margin: 0 0 5px;
-    letter-spacing: 0.02em;
+    line-height: 1.55;
+    padding-left: 10px;
+    position: relative;
   }
-  .partnership-callout .partner-panel .advisory-offering-pills {
-    grid-column: 2;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
+  .partnership-callout .partner-panel .advisory-scope-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #A5BFD8;
   }
-  .partnership-callout .partner-panel .advisory-offering-pills .meta-pill {
-    font-size: 10.5px;
-    padding: 3px 11px;
+  .partnership-callout .partner-panel .advisory-scope-list li a {
+    color: var(--off-white);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(165, 191, 216, 0.4);
+    transition: border-color 0.15s ease;
+  }
+  .partnership-callout .partner-panel .advisory-scope-list li a:hover {
+    border-bottom-color: #A5BFD8;
+  }
+  @media (max-width: 740px) {
+    .partnership-callout .partner-panel .advisory-scope-grid {
+      grid-template-columns: 1fr;
+    }
+    .partnership-callout .partner-panel .advisory-scope-card {
+      padding: 11px 13px 12px;
+    }
   }
   /* Clickable pill variant — used when a pill navigates to another surface (e.g. Agentic AI pill -> Sense 2026 tab). Adds a subtle trailing arrow so the reader can spot which pill in the row is actionable, and a warmer hover to signal state, without disrupting the row rhythm of the other static tag pills. */
   .partnership-callout .partner-panel a.meta-pill-link {
@@ -5293,7 +5345,7 @@
           </svg>
         </div>
         <h3 class="service-title">Senior Advisory</h3>
-        <p class="service-lead-line">A senior second read, right-sized to your scope.</p>
+        <p class="service-lead-line">Bench-deep science. Board-ready decisions.</p>
 
         <section class="partnership-five-cap advisory-five-cap" aria-label="Three capabilities Senior Advisory brings">
           <div class="p5c-grid">
@@ -5332,31 +5384,52 @@
 
         <p class="service-body"><strong>On mandate</strong> with <strong>consulting firms</strong>, <strong>expert networks</strong>, and <strong>research organizations</strong>, flexibly scoped.</p>
 
-        <div class="advisory-offerings">
-          <h4 class="advisory-offerings-title"><a href="#practice">Advisory scope</a></h4>
-          <ol class="advisory-offerings-list">
-            <li class="advisory-offering">
-              <h5 class="advisory-offering-name">Commercial strategy</h5>
-              <div class="advisory-offering-pills">
-                <span class="meta-pill">Market research &amp; intelligence</span>
-                <span class="meta-pill">ICP &amp; stakeholder mapping</span>
+        <div class="advisory-scope">
+          <h4 class="advisory-scope-title"><a href="#practice">Advisory scope</a></h4>
+          <div class="advisory-scope-grid">
+            <div class="advisory-scope-card">
+              <div class="advisory-scope-head">
+                <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="4" width="3" height="14"/></svg>
+                <span class="advisory-scope-num">01</span>
               </div>
-            </li>
-            <li class="advisory-offering">
-              <h5 class="advisory-offering-name">Technical and scientific advisory</h5>
-              <div class="advisory-offering-pills">
-                <span class="meta-pill">Method, workflow &amp; assay validation</span>
-                <span class="meta-pill">Regulatory strategy &amp; compliance</span>
+              <h5 class="advisory-scope-name">Commercial Strategy &amp; Partnerships</h5>
+              <p class="advisory-scope-tag">Grounded in the science.</p>
+              <ul class="advisory-scope-list">
+                <li>Market sizing &middot; ICP &middot; Pricing</li>
+                <li>Europe and Asia go-to-market</li>
+                <li>Channel strategy</li>
+                <li>Sales-ops analytics</li>
+              </ul>
+            </div>
+            <div class="advisory-scope-card">
+              <div class="advisory-scope-head">
+                <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+                <span class="advisory-scope-num">02</span>
               </div>
-            </li>
-            <li class="advisory-offering">
-              <h5 class="advisory-offering-name">Digital infrastructure</h5>
-              <div class="advisory-offering-pills">
-                <span class="meta-pill">Database architecture</span>
-                <a class="meta-pill meta-pill-link" href="#sense-2026">Agentic AI &amp; LLM adoption</a>
+              <h5 class="advisory-scope-name">Technical &amp; Scientific Advisory</h5>
+              <p class="advisory-scope-tag">From wet-lab to bioinformatics.</p>
+              <ul class="advisory-scope-list">
+                <li>Experimental design</li>
+                <li>Method validation</li>
+                <li>Proficiency testing</li>
+                <li>Manuscripts &middot; Regulatory documents</li>
+              </ul>
+            </div>
+            <div class="advisory-scope-card">
+              <div class="advisory-scope-head">
+                <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
+                <span class="advisory-scope-num">03</span>
               </div>
-            </li>
-          </ol>
+              <h5 class="advisory-scope-name">Digital Infrastructure</h5>
+              <p class="advisory-scope-tag">Shaped to your stack.</p>
+              <ul class="advisory-scope-list">
+                <li>Agentic AI workspace (<a href="#sense-2026">Sense 2026</a>)</li>
+                <li>LIMS &middot; Biobank databases</li>
+                <li>ISO 17025 / 9001</li>
+                <li>BI &amp; ERP reporting</li>
+              </ul>
+            </div>
+          </div>
         </div>
 
         <div class="selected-engagements">
