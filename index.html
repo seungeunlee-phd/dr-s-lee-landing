@@ -4432,7 +4432,7 @@
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.38);
     border-radius: 6px;
-    padding: 10px 14px;
+    padding: 12px 15px;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .partnership-callout .partner-panel .selected-engagement:hover {
@@ -4446,22 +4446,25 @@
     letter-spacing: 1.2px;
     color: var(--gold);
     font-weight: 500;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
-  /* Body sized to keep the longest line on a single row at common desktop widths
-     (the Commercial row is the longest at ~147 chars). On mobile a 2-line wrap is
-     allowed via the media query below. */
+  /* Body sized for comfortable 2-line reading on desktop; longest content (the
+     Commercial row at ~147 chars) wraps to 2 lines naturally at common viewport
+     widths, so 12px gives the card body a readable, book-like density rather
+     than squeezing everything into a single small line. Shorter rows (Validation
+     at ~100 chars) stay 1 line, which is fine — card heights vary honestly by
+     content length instead of being padded to match. */
   .partnership-callout .partner-panel .selected-engagement-body {
-    font-size: 10.5px;
+    font-size: 12px;
     color: var(--cream);
-    line-height: 1.45;
+    line-height: 1.5;
   }
   @media (max-width: 640px) {
     .partnership-callout .partner-panel .selected-engagement {
-      padding: 10px 13px;
+      padding: 11px 13px;
     }
     .partnership-callout .partner-panel .selected-engagement-body {
-      font-size: 11px;
+      font-size: 12px;
       line-height: 1.5;
     }
   }
