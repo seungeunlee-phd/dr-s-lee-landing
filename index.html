@@ -4109,7 +4109,13 @@
     transform: translateX(2px);
   }
 
-  /* Engagement shapes block — Partnership-specific content (time buckets + contract shape) that Practice page does not cover. Uses a two-column dl layout so time labels align vertically on the left and descriptions read as a schedule on the right; footer note carries the subcontract-or-direct-contract signal so a reader can see the practical shape of working together without leaving the tab. */
+  /* Engagement shapes block — mirrors the brochure's two-column table (Shape | Pricing unit)
+     minus the Rate and Hourly-equivalent columns, which stay in the sent brochure. Each
+     row is a shape name on the top left with a duration subrow beneath it; the pricing
+     unit sits on the right. Earlier version used a fixed 110px time column that clipped
+     the longer Operating-roles durations ("1 to 2 days a week · 6 months+") and caused
+     visible text overlap, which this layout eliminates by moving the duration under the
+     shape name instead of side-by-side. */
   .partnership-callout .partner-panel .advisory-formats {
     margin: 0 0 28px;
   }
@@ -4123,23 +4129,35 @@
     margin: 0 0 10px;
     line-height: 1.4;
   }
-  .partnership-callout .partner-panel .advisory-formats-list {
+  .partnership-callout .partner-panel .advisory-formats-table {
     margin: 0 0 16px;
     padding: 0;
-    border-top: 1px solid rgba(165, 191, 216, 0.14);
   }
-  /* Group header row inside the shapes list (Advisory / Operating roles). Spans the
+  /* Table header row (Shape | Pricing unit). Uppercase small caps, same grid as rows. */
+  .partnership-callout .partner-panel .advisory-formats-thead {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 46%);
+    column-gap: 16px;
+    padding: 0 0 6px;
+    border-bottom: 1px solid rgba(165, 191, 216, 0.14);
+  }
+  .partnership-callout .partner-panel .advisory-formats-th {
+    font-family: var(--sans);
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: rgba(168, 145, 107, 0.9);
+  }
+  /* Group header row inside the shapes table (Advisory / Operating roles). Spans the
      full width above its group's shape rows; the second group gets extra top padding
      so it reads as a separate tier, not just another row. */
   .partnership-callout .partner-panel .advisory-formats-group {
     display: flex;
     align-items: baseline;
     gap: 10px;
-    padding: 10px 0 4px;
+    padding: 12px 0 4px;
     border-bottom: 1px solid rgba(165, 191, 216, 0.14);
-  }
-  .partnership-callout .partner-panel .advisory-formats-group:first-child {
-    padding-top: 2px;
   }
   .partnership-callout .partner-panel .advisory-formats-group-label {
     font-family: var(--sans);
@@ -4147,7 +4165,7 @@
     font-weight: 700;
     letter-spacing: 1.6px;
     text-transform: uppercase;
-    color: var(--gold);
+    color: var(--warm, #C77E5A);
   }
   .partnership-callout .partner-panel .advisory-formats-group-sub {
     font-family: var(--sans);
@@ -4158,26 +4176,48 @@
   }
   .partnership-callout .partner-panel .advisory-format {
     display: grid;
-    grid-template-columns: 110px 1fr;
+    grid-template-columns: 1fr minmax(0, 46%);
+    grid-template-rows: auto auto;
     column-gap: 16px;
-    align-items: baseline;
-    padding: 4px 0;
+    row-gap: 2px;
+    padding: 10px 0;
     border-bottom: 1px solid rgba(165, 191, 216, 0.14);
   }
-  .partnership-callout .partner-panel .advisory-format-time {
+  .partnership-callout .partner-panel .advisory-format-name {
+    grid-column: 1;
+    grid-row: 1;
     font-family: var(--sans);
-    font-size: 8.5px;
-    color: #A5BFD8;
-    font-weight: 700;
-    letter-spacing: 1.3px;
-    text-transform: uppercase;
-    white-space: nowrap;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--off-white);
+    letter-spacing: 0.1px;
+    line-height: 1.25;
   }
-  .partnership-callout .partner-panel .advisory-format-desc {
+  .partnership-callout .partner-panel .advisory-format-duration {
+    grid-column: 1;
+    grid-row: 2;
     font-family: var(--sans);
-    font-size: 11px;
-    color: rgba(232, 220, 196, 0.9);
-    line-height: 1.5;
+    font-size: 10px;
+    color: rgba(232, 220, 196, 0.7);
+    letter-spacing: 0.1px;
+    line-height: 1.35;
+  }
+  .partnership-callout .partner-panel .advisory-format-unit {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    align-self: center;
+    font-family: var(--sans);
+    font-size: 10.5px;
+    color: rgba(232, 220, 196, 0.85);
+    line-height: 1.4;
+  }
+  .partnership-callout .partner-panel .advisory-format-unit-sub {
+    display: block;
+    font-size: 9px;
+    color: rgba(232, 220, 196, 0.6);
+    font-style: italic;
+    margin-top: 2px;
+    letter-spacing: 0.1px;
   }
   .partnership-callout .partner-panel .advisory-formats-note {
     font-family: var(--sans);
@@ -4196,19 +4236,22 @@
     margin-right: 8px;
   }
   @media (max-width: 480px) {
+    .partnership-callout .partner-panel .advisory-formats-thead,
     .partnership-callout .partner-panel .advisory-format {
-      grid-template-columns: 1fr;
-      row-gap: 4px;
+      grid-template-columns: 1fr minmax(0, 50%);
+      column-gap: 10px;
     }
-    .partnership-callout .partner-panel .advisory-format-time {
+    .partnership-callout .partner-panel .advisory-format-unit {
       font-size: 9.5px;
     }
   }
 
-  /* How we start — three numbered steps a reader follows if the shapes above fit.
-     Matches the engagement-shapes block's visual language (muted blue uppercase title,
-     cream text, same hairline divider rhythm) so they read as a pair: shapes name
-     what the work looks like, steps name how it begins. */
+  /* How we start — mirrors the brochure's chevron-stack: three cards pointing
+     downward, each a shade darker than the one above, so the reader sees the
+     flow of engagement as a visual progression. The third (last) step drops
+     the chevron, picks up a full rounded border and a highlighted background
+     to signal "arrival at the start of the engagement". Circled serif numbers
+     match the brochure. */
   .partnership-callout .partner-panel .advisory-how-start {
     margin: 0 0 28px;
   }
@@ -4226,23 +4269,46 @@
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid rgba(165, 191, 216, 0.14);
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
   }
   .partnership-callout .partner-panel .advisory-how-start-step {
     display: grid;
-    grid-template-columns: 28px 1fr;
+    grid-template-columns: 26px 1fr;
     column-gap: 14px;
     align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px solid rgba(165, 191, 216, 0.14);
+    padding: 12px 16px 28px;
+    background: rgba(139, 155, 174, 0.18);
+    -webkit-clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px));
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px));
+    border: none;
+  }
+  .partnership-callout .partner-panel .advisory-how-start-step:nth-child(2) {
+    background: rgba(139, 155, 174, 0.26);
+  }
+  .partnership-callout .partner-panel .advisory-how-start-step-last {
+    padding: 12px 16px;
+    -webkit-clip-path: none;
+    clip-path: none;
+    background: rgba(139, 155, 174, 0.36);
+    border: 1px solid rgba(165, 191, 216, 0.6);
+    border-radius: 6px;
   }
   .partnership-callout .partner-panel .advisory-how-start-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid #A5BFD8;
+    color: #A5BFD8;
     font-family: var(--serif);
-    font-size: 15px;
-    color: var(--gold);
-    text-align: center;
+    font-size: 13px;
     font-weight: 500;
     line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
   }
   .partnership-callout .partner-panel .advisory-how-start-body {
     display: flex;
@@ -4252,7 +4318,7 @@
   }
   .partnership-callout .partner-panel .advisory-how-start-label {
     font-family: var(--sans);
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 600;
     color: var(--off-white);
     letter-spacing: 0.1px;
@@ -4260,7 +4326,7 @@
   .partnership-callout .partner-panel .advisory-how-start-desc {
     font-family: var(--sans);
     font-size: 10.5px;
-    color: rgba(232, 220, 196, 0.8);
+    color: rgba(232, 220, 196, 0.78);
     line-height: 1.45;
   }
 
@@ -4306,14 +4372,9 @@
     letter-spacing: 0.1px;
   }
   .partnership-callout .partner-panel .selected-engagements-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    flex-direction: column;
     gap: 10px;
-  }
-  @media (max-width: 640px) {
-    .partnership-callout .partner-panel .selected-engagements-list {
-      grid-template-columns: 1fr;
-    }
   }
   .partnership-callout .partner-panel .selected-engagement {
     background: rgba(255, 255, 255, 0.09);
@@ -5323,41 +5384,52 @@
 
         <div class="advisory-formats">
           <h4 class="advisory-formats-title">Engagement shapes</h4>
-          <div class="advisory-formats-list">
+          <div class="advisory-formats-table">
+            <div class="advisory-formats-thead">
+              <span class="advisory-formats-th advisory-formats-th-shape">Shape</span>
+              <span class="advisory-formats-th advisory-formats-th-unit">Pricing unit</span>
+            </div>
             <div class="advisory-formats-group">
               <span class="advisory-formats-group-label">Advisory</span>
             </div>
             <div class="advisory-format">
-              <span class="advisory-format-time">30 min &ndash; 1 hr</span>
-              <span class="advisory-format-desc">Discovery call &middot; goals, fit, direction</span>
+              <span class="advisory-format-name">Discovery call</span>
+              <span class="advisory-format-duration">30 min to 1 hr</span>
+              <span class="advisory-format-unit">By the hour</span>
             </div>
             <div class="advisory-format">
-              <span class="advisory-format-time">A few hours</span>
-              <span class="advisory-format-desc">Targeted review &middot; briefing, deck, or code read</span>
+              <span class="advisory-format-name">Targeted review</span>
+              <span class="advisory-format-duration">A few hours</span>
+              <span class="advisory-format-unit">Hourly or fixed quote</span>
             </div>
             <div class="advisory-format">
-              <span class="advisory-format-time">Weeks to months</span>
-              <span class="advisory-format-desc">Project mandate &middot; defined scope and deliverables</span>
+              <span class="advisory-format-name">Project mandate</span>
+              <span class="advisory-format-duration">Weeks to months</span>
+              <span class="advisory-format-unit">Day rate or fee per milestone</span>
             </div>
             <div class="advisory-format">
-              <span class="advisory-format-time">Months to years</span>
-              <span class="advisory-format-desc">Retainer &middot; fixed monthly, minimum 3 months</span>
+              <span class="advisory-format-name">Retainer</span>
+              <span class="advisory-format-duration">Months to years</span>
+              <span class="advisory-format-unit">Fixed monthly<span class="advisory-format-unit-sub">Minimum 3 months</span></span>
             </div>
             <div class="advisory-formats-group">
               <span class="advisory-formats-group-label">Operating roles</span>
               <span class="advisory-formats-group-sub">invoiced monthly</span>
             </div>
             <div class="advisory-format">
-              <span class="advisory-format-time">1&ndash;2 days a week &middot; 6 months+</span>
-              <span class="advisory-format-desc">Fractional &middot; ongoing partnership slice</span>
+              <span class="advisory-format-name">Fractional</span>
+              <span class="advisory-format-duration">1 to 2 days a week &middot; 6 months+</span>
+              <span class="advisory-format-unit">Day rate</span>
             </div>
             <div class="advisory-format">
-              <span class="advisory-format-time">3&ndash;4 days a week &middot; 3 months+</span>
-              <span class="advisory-format-desc">Part-time interim &middot; leadership gap fill</span>
+              <span class="advisory-format-name">Part-time interim</span>
+              <span class="advisory-format-duration">3 to 4 days a week &middot; 3 months+</span>
+              <span class="advisory-format-unit">Day rate</span>
             </div>
             <div class="advisory-format">
-              <span class="advisory-format-time">Fixed period &middot; 3 months+</span>
-              <span class="advisory-format-desc">Full-time interim &middot; full load for a defined window</span>
+              <span class="advisory-format-name">Full-time interim</span>
+              <span class="advisory-format-duration">Fixed period &middot; 3 months+</span>
+              <span class="advisory-format-unit">Day rate</span>
             </div>
           </div>
           <p class="advisory-formats-note"><span class="advisory-formats-note-label">Contract</span> Open across engagement levels and contract forms. NDA on request.</p>
@@ -5379,7 +5451,7 @@
                 <span class="advisory-how-start-desc">Scope, deliverables, fee per milestone</span>
               </div>
             </li>
-            <li class="advisory-how-start-step">
+            <li class="advisory-how-start-step advisory-how-start-step-last">
               <span class="advisory-how-start-num">3</span>
               <div class="advisory-how-start-body">
                 <span class="advisory-how-start-label">Kick-off under NDA</span>
