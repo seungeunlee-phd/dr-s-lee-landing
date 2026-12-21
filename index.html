@@ -966,35 +966,50 @@
     line-height: 1;
     font-weight: 400;
   }
-  /* Scope chip matching the SA Digital chip above — steel-blue pill that visually links this nested card back to its parent "03 Digital" scope chip in the main SA area */
+  /* Scope chip in warm terracotta matching the Sense 2026 section's "Come on in" card and journey icons (#E29472). Breaks from the SA Digital chip's steel-blue on purpose: the chip now visually belongs to the Sense 2026 brand family, signaling "this nested card leads into the Sense 2026 build" while the breadcrumb arrow still ties it to the SA Digital scope above. */
   .hero-substrip-scope-chip {
     display: inline-block;
     padding: 2px 7px;
-    background: #5F7A8F;
+    background: #E29472;
     border-radius: 999px;
     font-size: 8px;
     font-weight: 700;
-    color: var(--off-white);
+    color: #FFFFFF;
     letter-spacing: 0.6px;
     text-transform: uppercase;
     vertical-align: middle;
-    box-shadow: 0 1px 2px rgba(95, 122, 143, 0.35);
+    box-shadow: 0 1px 2px rgba(168, 94, 61, 0.32);
     margin-right: 2px;
   }
-  /* Inline step row — "Demo -> Build -> Live" text, replaces the pill row used in SA above. Different visual language from the SA chips reinforces the sub-category feel. */
-  .hero-substrip-steps-inline {
-    font-size: 9.5px;
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    color: rgba(250, 250, 247, 0.82);
-    font-weight: 600;
-    margin: 6px 0 10px;
+  /* Chevron-shape journey pills — right-pointing arrow pills using clip-path, in the Sense 2026 terracotta family. Classic workflow stepper visual: each step is a button whose shape itself indicates forward progression. Different shape from SA's round chips above reinforces the sub-category distinction. */
+  .hero-substrip-journey {
+    list-style: none;
+    padding: 0;
+    margin: 10px 0 12px;
+    display: flex;
+    gap: 2px;
+    flex-wrap: wrap;
   }
-  .hero-substrip-step-arrow {
+  .hero-substrip-journey-step {
     display: inline-block;
-    margin: 0 4px;
-    color: rgba(197, 181, 154, 0.65);
-    font-weight: 400;
+    padding: 3px 14px 3px 10px;
+    background: rgba(226, 148, 114, 0.32);
+    color: var(--off-white);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    line-height: 1.2;
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%);
+    transition: background 0.2s ease;
+  }
+  .hero-substrip-journey-step + .hero-substrip-journey-step {
+    padding-left: 15px;
+    margin-left: -6px;
+    clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%, 7px 50%);
+  }
+  .hero-advisory-substrip:hover .hero-substrip-journey-step {
+    background: rgba(226, 148, 114, 0.45);
   }
   /* Substrip-scoped size tweaks: one step smaller again than the first-pass sizing, so SA primary read stays dominant and the mini-card reads subordinate */
   .hero-advisory-substrip .hero-pilot-tag {
@@ -4962,9 +4977,11 @@
               Demo live
             </span>
             <h4 class="hero-pilot-name">AI Workspace <span class="hero-pilot-name-suffix">&middot; Sense 2026</span></h4>
-            <p class="hero-substrip-steps-inline" aria-label="Your journey with Sense 2026">
-              Demo <span class="hero-substrip-step-arrow" aria-hidden="true">&rarr;</span> Build <span class="hero-substrip-step-arrow" aria-hidden="true">&rarr;</span> Live
-            </p>
+            <ol class="hero-substrip-journey" aria-label="Your journey with Sense 2026">
+              <li class="hero-substrip-journey-step">Demo</li>
+              <li class="hero-substrip-journey-step">Build</li>
+              <li class="hero-substrip-journey-step">Live</li>
+            </ol>
             <p class="hero-pilot-desc">An agentic AI workspace by a life-sciences scientist. <strong>Lives on your server</strong>, routes through your team's stages, drafts with <strong>cited sources</strong>. Tailored to your domain's taxonomy and team's language.</p>
             <span class="hero-pilot-link">
               Explore your AI workspace
