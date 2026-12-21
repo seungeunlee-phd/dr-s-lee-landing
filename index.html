@@ -4117,7 +4117,7 @@
      visible text overlap, which this layout eliminates by moving the duration under the
      shape name instead of side-by-side. */
   .partnership-callout .partner-panel .advisory-formats {
-    margin: 0 0 28px;
+    margin: 0 0 48px;
   }
   .partnership-callout .partner-panel .advisory-formats-title {
     font-family: var(--sans);
@@ -4138,7 +4138,7 @@
     display: grid;
     grid-template-columns: 1fr minmax(0, 46%);
     column-gap: 16px;
-    padding: 0 0 6px;
+    padding: 0 0 3px;
     border-bottom: 1px solid rgba(165, 191, 216, 0.14);
   }
   .partnership-callout .partner-panel .advisory-formats-th {
@@ -4156,7 +4156,7 @@
     display: flex;
     align-items: baseline;
     gap: 10px;
-    padding: 12px 0 4px;
+    padding: 8px 0 2px;
     border-bottom: 1px solid rgba(165, 191, 216, 0.14);
   }
   .partnership-callout .partner-panel .advisory-formats-group-label {
@@ -4179,8 +4179,8 @@
     grid-template-columns: 1fr minmax(0, 46%);
     grid-template-rows: auto auto;
     column-gap: 16px;
-    row-gap: 2px;
-    padding: 10px 0;
+    row-gap: 1px;
+    padding: 5px 0;
     border-bottom: 1px solid rgba(165, 191, 216, 0.14);
   }
   .partnership-callout .partner-panel .advisory-format-name {
@@ -4380,7 +4380,7 @@
     background: rgba(255, 255, 255, 0.09);
     border: 1px solid rgba(255, 255, 255, 0.38);
     border-radius: 6px;
-    padding: 15px 16px;
+    padding: 10px 14px;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .partnership-callout .partner-panel .selected-engagement:hover {
@@ -4394,12 +4394,24 @@
     letter-spacing: 1.2px;
     color: var(--gold);
     font-weight: 500;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
+  /* Body sized to keep the longest line on a single row at common desktop widths
+     (the Commercial row is the longest at ~147 chars). On mobile a 2-line wrap is
+     allowed via the media query below. */
   .partnership-callout .partner-panel .selected-engagement-body {
-    font-size: 12px;
+    font-size: 10.5px;
     color: var(--cream);
-    line-height: 1.5;
+    line-height: 1.45;
+  }
+  @media (max-width: 640px) {
+    .partnership-callout .partner-panel .selected-engagement {
+      padding: 10px 13px;
+    }
+    .partnership-callout .partner-panel .selected-engagement-body {
+      font-size: 11px;
+      line-height: 1.5;
+    }
   }
   /* Publications link under the engagements list — subtle secondary route
      that does not compete visually with the engagement card above it. */
