@@ -4013,10 +4013,15 @@
      advisory-offerings block (numbered rows with two pills each) carried only
      two tags per area and did not match the sent brochure's four-bullet scope
      per capability; this block closes that gap. */
-  .partnership-callout .partner-panel .advisory-scope {
-    margin: 8px 0 24px;
+  /* Combined scope + track record — each column pairs a capability scope card
+     on top with its related track record cards stacked below. Column 3 (Digital)
+     holds a single record while column 1 (Commercial) holds three, so column
+     heights differ by design; align-items:start keeps the scope cards aligned
+     at the top rather than stretching to match the tallest column. */
+  .partnership-callout .partner-panel .advisory-stack {
+    margin: 8px 0 56px;
   }
-  .partnership-callout .partner-panel .advisory-scope-title {
+  .partnership-callout .partner-panel .advisory-stack-title {
     font-family: var(--sans);
     font-size: 11.5px;
     font-weight: 700;
@@ -4026,12 +4031,12 @@
     margin: 0 0 14px;
     line-height: 1.4;
   }
-  .partnership-callout .partner-panel .advisory-scope-title a {
+  .partnership-callout .partner-panel .advisory-stack-title a {
     color: inherit;
     text-decoration: none;
     transition: color 0.15s ease;
   }
-  .partnership-callout .partner-panel .advisory-scope-title a::after {
+  .partnership-callout .partner-panel .advisory-stack-title a::after {
     content: '\2192';
     display: inline-block;
     margin-left: 8px;
@@ -4039,17 +4044,100 @@
     opacity: 0.7;
     transition: transform 0.15s ease, opacity 0.15s ease;
   }
-  .partnership-callout .partner-panel .advisory-scope-title a:hover {
+  .partnership-callout .partner-panel .advisory-stack-title a:hover {
     color: #8B9BAE;
   }
-  .partnership-callout .partner-panel .advisory-scope-title a:hover::after {
+  .partnership-callout .partner-panel .advisory-stack-title a:hover::after {
     opacity: 1;
     transform: translateX(2px);
   }
-  .partnership-callout .partner-panel .advisory-scope-grid {
+  .partnership-callout .partner-panel .advisory-stack-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+    align-items: start;
+  }
+  .partnership-callout .partner-panel .advisory-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+  .partnership-callout .partner-panel .advisory-records {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .partnership-callout .partner-panel .advisory-records-label {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1px;
+  }
+  /* Track-record card inside a column — compact because each column is roughly
+     one third of the panel width, so body text wraps to 3-4 lines. Uses the
+     warmer cream/gold palette that distinguishes 'past work' from the cooler
+     blue 'scope' card above it. */
+  .partnership-callout .partner-panel .advisory-record {
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 5px;
+    padding: 9px 11px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .partnership-callout .partner-panel .advisory-record:hover {
+    background: rgba(255, 255, 255, 0.11);
+    border-color: rgba(255, 255, 255, 0.42);
+  }
+  .partnership-callout .partner-panel .advisory-record-meta {
+    font-family: var(--sans);
+    font-size: 8.5px;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    color: var(--gold);
+    font-weight: 500;
+    margin-bottom: 3px;
+    line-height: 1.35;
+  }
+  .partnership-callout .partner-panel .advisory-record-body {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+  .partnership-callout .partner-panel .advisory-stack-footer {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .partnership-callout .partner-panel .advisory-stack-footer-note {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    color: var(--cream);
+    opacity: 0.7;
+    font-style: italic;
+    letter-spacing: 0.1px;
+  }
+  @media (max-width: 740px) {
+    .partnership-callout .partner-panel .advisory-stack-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .partnership-callout .partner-panel .advisory-column {
+      gap: 12px;
+    }
+    .partnership-callout .partner-panel .advisory-record {
+      padding: 11px 13px;
+    }
+    .partnership-callout .partner-panel .advisory-record-body {
+      font-size: 12px;
+    }
   }
   .partnership-callout .partner-panel .advisory-scope-card {
     background: rgba(139, 155, 174, 0.14);
@@ -5387,87 +5475,95 @@
 
         <p class="service-body"><strong>On mandate</strong> with <strong>consulting firms</strong>, <strong>expert networks</strong>, and <strong>research organizations</strong>, flexibly scoped.</p>
 
-        <div class="advisory-scope">
-          <h4 class="advisory-scope-title"><a href="#practice">Advisory scope</a></h4>
-          <div class="advisory-scope-grid">
-            <div class="advisory-scope-card">
-              <div class="advisory-scope-head">
-                <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="4" width="3" height="14"/></svg>
-                <span class="advisory-scope-num">01</span>
+        <div class="advisory-stack">
+          <h4 class="advisory-stack-title"><a href="#practice">Advisory scope &amp; track record</a></h4>
+          <div class="advisory-stack-grid">
+            <div class="advisory-column">
+              <div class="advisory-scope-card">
+                <div class="advisory-scope-head">
+                  <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><rect x="5" y="11" width="3" height="7"/><rect x="10.5" y="7" width="3" height="11"/><rect x="16" y="4" width="3" height="14"/></svg>
+                  <span class="advisory-scope-num">01</span>
+                </div>
+                <h5 class="advisory-scope-name">Commercial Strategy &amp; Partnerships</h5>
+                <p class="advisory-scope-tag">Grounded in the science.</p>
+                <ul class="advisory-scope-list">
+                  <li>Market sizing &middot; ICP &middot; Pricing</li>
+                  <li>Europe and Asia go-to-market</li>
+                  <li>Channel strategy</li>
+                  <li>Sales-ops analytics</li>
+                </ul>
               </div>
-              <h5 class="advisory-scope-name">Commercial Strategy &amp; Partnerships</h5>
-              <p class="advisory-scope-tag">Grounded in the science.</p>
-              <ul class="advisory-scope-list">
-                <li>Market sizing &middot; ICP &middot; Pricing</li>
-                <li>Europe and Asia go-to-market</li>
-                <li>Channel strategy</li>
-                <li>Sales-ops analytics</li>
-              </ul>
+              <div class="advisory-records">
+                <span class="advisory-records-label">Track record</span>
+                <div class="advisory-record">
+                  <div class="advisory-record-meta">Consulting &middot; Global &middot; Healthcare</div>
+                  <div class="advisory-record-body">Stakeholder research validation &middot; Native Korean primary source verification &middot; Patient advocacy outreach and survey calibration</div>
+                </div>
+                <div class="advisory-record">
+                  <div class="advisory-record-meta">Commercial &middot; Portfolio and sales enablement</div>
+                  <div class="advisory-record-body">NGS portfolio selection &middot; Supplier negotiation &middot; B2B partnerships &middot; Sales technical lead &middot; ICP &amp; competitor intelligence (AI SaaS)</div>
+                </div>
+                <div class="advisory-record">
+                  <div class="advisory-record-meta">Strategy &middot; Planning and team leadership</div>
+                  <div class="advisory-record-body">Strategic sales planning &middot; Data integration (Power BI + LIMS) &middot; Financial and price planning &middot; People management</div>
+                </div>
+              </div>
             </div>
-            <div class="advisory-scope-card">
-              <div class="advisory-scope-head">
-                <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
-                <span class="advisory-scope-num">02</span>
+            <div class="advisory-column">
+              <div class="advisory-scope-card">
+                <div class="advisory-scope-head">
+                  <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.7 3h10.6a2 2 0 0 0 1.7-3l-5-9V3"/><path d="M7.5 15h9"/></svg>
+                  <span class="advisory-scope-num">02</span>
+                </div>
+                <h5 class="advisory-scope-name">Technical &amp; Scientific Advisory</h5>
+                <p class="advisory-scope-tag">From wet-lab to bioinformatics.</p>
+                <ul class="advisory-scope-list">
+                  <li>Experimental design</li>
+                  <li>Method validation</li>
+                  <li>Proficiency testing</li>
+                  <li>Manuscripts &middot; Regulatory documents</li>
+                </ul>
               </div>
-              <h5 class="advisory-scope-name">Technical &amp; Scientific Advisory</h5>
-              <p class="advisory-scope-tag">From wet-lab to bioinformatics.</p>
-              <ul class="advisory-scope-list">
-                <li>Experimental design</li>
-                <li>Method validation</li>
-                <li>Proficiency testing</li>
-                <li>Manuscripts &middot; Regulatory documents</li>
-              </ul>
+              <div class="advisory-records">
+                <span class="advisory-records-label">Track record</span>
+                <div class="advisory-record">
+                  <div class="advisory-record-meta">Validation &middot; Proficiency testing</div>
+                  <div class="advisory-record-body">ISO 17025 (NGS) &middot; EURL, EMQN and GMI studies &middot; Platform testing (Illumina, Nanopore, Ultima, etc.)</div>
+                </div>
+                <div class="advisory-record">
+                  <div class="advisory-record-meta">Research &middot; Clinical &middot; Environmental &middot; Food safety</div>
+                  <div class="advisory-record-body">In vivo &amp; in vitro molecular screening (diabetes) &middot; Bacterial and fungal virulence, AMR &middot; Taxonomy &middot; Biodiversity screening</div>
+                </div>
+              </div>
             </div>
-            <div class="advisory-scope-card">
-              <div class="advisory-scope-head">
-                <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
-                <span class="advisory-scope-num">03</span>
+            <div class="advisory-column">
+              <div class="advisory-scope-card">
+                <div class="advisory-scope-head">
+                  <svg class="advisory-scope-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7" ry="2.5"/><path d="M5 5.5v13c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-13"/><path d="M5 12c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5"/></svg>
+                  <span class="advisory-scope-num">03</span>
+                </div>
+                <h5 class="advisory-scope-name">Digital Infrastructure</h5>
+                <p class="advisory-scope-tag">Shaped to your stack.</p>
+                <ul class="advisory-scope-list">
+                  <li>Agentic AI workspace (<a href="#sense-2026">Sense 2026</a>)</li>
+                  <li>LIMS &middot; Biobank databases</li>
+                  <li>ISO 17025 / 9001</li>
+                  <li>BI &amp; ERP reporting</li>
+                </ul>
               </div>
-              <h5 class="advisory-scope-name">Digital Infrastructure</h5>
-              <p class="advisory-scope-tag">Shaped to your stack.</p>
-              <ul class="advisory-scope-list">
-                <li>Agentic AI workspace (<a href="#sense-2026">Sense 2026</a>)</li>
-                <li>LIMS &middot; Biobank databases</li>
-                <li>ISO 17025 / 9001</li>
-                <li>BI &amp; ERP reporting</li>
-              </ul>
+              <div class="advisory-records">
+                <span class="advisory-records-label">Track record</span>
+                <div class="advisory-record">
+                  <div class="advisory-record-meta">Digital &middot; Quality and data systems</div>
+                  <div class="advisory-record-body">Platform design and installation (LabVantage, SAP, SharePoint, in-house) &middot; Biobank databases &middot; Analysis workflow automation</div>
+                </div>
+              </div>
             </div>
           </div>
-        </div>
-
-        <div class="selected-engagements">
-          <h4 class="selected-engagements-title">Track record</h4>
-          <p class="selected-engagements-note">(Anonymised per standard confidentiality)</p>
-          <div class="selected-engagements-list">
-            <div class="selected-engagement">
-              <div class="selected-engagement-meta">Consulting &middot; Global &middot; Healthcare</div>
-              <div class="selected-engagement-body">Stakeholder research validation &middot; Native Korean primary source verification &middot; Patient advocacy outreach and survey calibration</div>
-            </div>
-            <div class="selected-engagement">
-              <div class="selected-engagement-meta">Commercial &middot; Portfolio and sales enablement</div>
-              <div class="selected-engagement-body">NGS portfolio selection &middot; Supplier negotiation &middot; B2B partnerships &middot; Sales technical lead &middot; ICP &amp; competitor intelligence (AI SaaS)</div>
-            </div>
-            <div class="selected-engagement">
-              <div class="selected-engagement-meta">Strategy &middot; Planning and team leadership</div>
-              <div class="selected-engagement-body">Strategic sales planning &middot; Data integration (Power BI + LIMS) &middot; Financial and price planning &middot; People management</div>
-            </div>
-            <div class="selected-engagement">
-              <div class="selected-engagement-meta">Validation &middot; Proficiency testing</div>
-              <div class="selected-engagement-body">ISO 17025 (NGS) &middot; EURL, EMQN and GMI studies &middot; Platform testing (Illumina, Nanopore, Ultima, etc.)</div>
-            </div>
-            <div class="selected-engagement">
-              <div class="selected-engagement-meta">Research &middot; Clinical &middot; Environmental &middot; Food safety</div>
-              <div class="selected-engagement-body">In vivo &amp; in vitro molecular screening (diabetes) &middot; Bacterial and fungal virulence, AMR &middot; Taxonomy &middot; Biodiversity screening</div>
-            </div>
-            <div class="selected-engagement">
-              <div class="selected-engagement-meta">Digital &middot; Quality and data systems</div>
-              <div class="selected-engagement-body">Platform design and installation (LabVantage, SAP, SharePoint, in-house) &middot; Biobank databases &middot; Analysis workflow automation</div>
-            </div>
+          <div class="advisory-stack-footer">
+            <span class="advisory-stack-footer-note">(Anonymised per standard confidentiality)</span>
+            <a href="#publications" class="selected-records-link">Selected publications and reports &rarr;</a>
           </div>
-
-          <a href="#publications" class="selected-records-link">
-            Selected publications and reports &rarr;
-          </a>
         </div>
 
         <div class="advisory-formats">
