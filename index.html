@@ -737,31 +737,6 @@
     line-height: 1.6;
     margin-bottom: 12px;
   }
-  .hero-advisory-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: var(--gold);
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.4px;
-    border-bottom: 1px solid rgba(197, 181, 154, 0.5);
-    padding-bottom: 2px;
-    transition: gap 0.2s ease, border-color 0.2s ease;
-  }
-  .hero-advisory-card:hover .hero-advisory-link {
-    gap: 10px;
-    border-color: var(--gold);
-  }
-  .hero-advisory-link svg {
-    width: 10px;
-    height: 10px;
-    transition: transform 0.2s ease;
-  }
-  .hero-advisory-card:hover .hero-advisory-link svg {
-    transform: translateX(2px);
-  }
-
   /* Advisory-card chips call out the three practice areas (Commercial / Scientific / Digital) instead of Sense 2026's process stages. Use a steel-blue pill as Senior Advisory's cool sub-identity, opposite Sense 2026's warm gold/terracotta family — the two hero cards now read as one warm surface and one cool surface at a glance. */
   .hero-advisory-card .hero-journey-pill {
     background: #5F7A8F;
@@ -944,13 +919,6 @@
   }
   .hero-advisory-main:hover {
     background: rgba(139, 155, 174, 0.08);
-  }
-  .hero-advisory-main:hover .hero-advisory-link {
-    gap: 10px;
-    border-color: var(--gold);
-  }
-  .hero-advisory-main:hover .hero-advisory-link svg {
-    transform: translateX(2px);
   }
   /* Nested mini-card inside the combined hero card: inset margins + own border so Sense 2026 reads clearly as a sub-element contained inside SA, not a parallel peer. Different step treatment (inline arrow text instead of pills) reinforces the sub-category feel against SA's chip row above. */
   .hero-advisory-substrip {
@@ -4950,7 +4918,7 @@
 
         <div class="hero-side-cards">
         <article class="hero-advisory-card hero-combined">
-          <a href="#partnership" class="hero-advisory-main" aria-label="Active senior advisory engagement; see selected engagements on the Partnership page">
+          <a href="#partnership" class="hero-advisory-main" aria-label="Senior Advisory on active mandate; open the Practice page for selected engagements">
             <span class="hero-advisory-tag">On mandate</span>
             <h3 class="hero-advisory-name">Senior Advisory</h3>
             <ol class="hero-journey-steps" aria-label="Practice areas covered by every advisory engagement">
@@ -4974,13 +4942,6 @@
               </li>
             </ol>
             <p class="hero-advisory-desc">Senior second read by a <strong>scientist-turned-strategist</strong>. Flexibly scoped <strong>verification and validation</strong> across commercial, scientific, digital. <strong>Fifteen years across EMEA-Asia</strong>, biotech leadership from research.</p>
-            <span class="hero-advisory-link">
-              Selected engagements
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="5" y1="12" x2="19" y2="12"/>
-                <polyline points="12 5 19 12 12 19"/>
-              </svg>
-            </span>
           </a>
 
           <a href="#sense-2026" class="hero-advisory-substrip" aria-label="Sense 2026, active digital infrastructure build; agentic AI workspace for life-science teams">
