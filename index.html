@@ -4037,14 +4037,17 @@
     gap: 24px;
   }
   /* Each row pairs one scope card on the left with its related track-record
-     cards on the right. Left column fixed around 42% so scope cards keep a
-     readable width; records column takes the remainder. align-items: start
-     lets the scope card and records keep their natural heights without one
-     stretching to match the other. */
+     cards on the right. Scope column is kept narrow (~30%) so the records
+     column has enough room for each record body to wrap in at most two lines
+     at the panel's common viewport width - the longest record (Commercial,
+     ~131 chars) was spilling to three lines at 42/58, which read as cramped.
+     The trade-off: the longer scope names (Commercial Strategy & Partnerships,
+     Technical & Scientific Advisory) now wrap to two lines inside the narrow
+     scope card; we accept that in exchange for clean 2-line records. */
   .partnership-callout .partner-panel .advisory-row {
     display: grid;
-    grid-template-columns: minmax(0, 42%) 1fr;
-    gap: 14px;
+    grid-template-columns: minmax(0, 30%) 1fr;
+    gap: 12px;
     align-items: start;
   }
   .partnership-callout .partner-panel .advisory-records {
@@ -4061,7 +4064,7 @@
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.28);
     border-radius: 5px;
-    padding: 10px 13px;
+    padding: 10px 11px;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .partnership-callout .partner-panel .advisory-record:hover {
