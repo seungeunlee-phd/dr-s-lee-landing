@@ -4128,6 +4128,34 @@
     padding: 0;
     border-top: 1px solid rgba(165, 191, 216, 0.14);
   }
+  /* Group header row inside the shapes list (Advisory / Operating roles). Spans the
+     full width above its group's shape rows; the second group gets extra top padding
+     so it reads as a separate tier, not just another row. */
+  .partnership-callout .partner-panel .advisory-formats-group {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 10px 0 4px;
+    border-bottom: 1px solid rgba(165, 191, 216, 0.14);
+  }
+  .partnership-callout .partner-panel .advisory-formats-group:first-child {
+    padding-top: 2px;
+  }
+  .partnership-callout .partner-panel .advisory-formats-group-label {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .partnership-callout .partner-panel .advisory-formats-group-sub {
+    font-family: var(--sans);
+    font-size: 9.5px;
+    color: rgba(232, 220, 196, 0.7);
+    font-style: italic;
+    letter-spacing: 0.2px;
+  }
   .partnership-callout .partner-panel .advisory-format {
     display: grid;
     grid-template-columns: 110px 1fr;
@@ -4177,6 +4205,65 @@
     }
   }
 
+  /* How we start — three numbered steps a reader follows if the shapes above fit.
+     Matches the engagement-shapes block's visual language (muted blue uppercase title,
+     cream text, same hairline divider rhythm) so they read as a pair: shapes name
+     what the work looks like, steps name how it begins. */
+  .partnership-callout .partner-panel .advisory-how-start {
+    margin: 0 0 28px;
+  }
+  .partnership-callout .partner-panel .advisory-how-start-title {
+    font-family: var(--sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #A5BFD8;
+    margin: 0 0 10px;
+    line-height: 1.4;
+  }
+  .partnership-callout .partner-panel .advisory-how-start-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid rgba(165, 191, 216, 0.14);
+  }
+  .partnership-callout .partner-panel .advisory-how-start-step {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(165, 191, 216, 0.14);
+  }
+  .partnership-callout .partner-panel .advisory-how-start-num {
+    font-family: var(--serif);
+    font-size: 15px;
+    color: var(--gold);
+    text-align: center;
+    font-weight: 500;
+    line-height: 1;
+  }
+  .partnership-callout .partner-panel .advisory-how-start-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .partnership-callout .partner-panel .advisory-how-start-label {
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--off-white);
+    letter-spacing: 0.1px;
+  }
+  .partnership-callout .partner-panel .advisory-how-start-desc {
+    font-family: var(--sans);
+    font-size: 10.5px;
+    color: rgba(232, 220, 196, 0.8);
+    line-height: 1.45;
+  }
+
   /* Per-tab accent — Co-builder (warm terracotta) */
   .partnership-callout .partner-panel-cobuilder .service-icon,
   .partnership-callout .partner-panel-cobuilder .service-cta svg {
@@ -4195,7 +4282,7 @@
     color: #9BAFA1;
   }
 
-  /* Selected engagements — portfolio-style list of anonymised past/current work, sits INSIDE a partner-panel card (currently only Senior Advisory) so it's tied to that shape's active tab and hides with it when other tabs are picked. Sized down accordingly and placed ABOVE the pill row so the concrete work example lands first in the reader's eye. Left charcoal-blue bar (matches Senior Advisory's cool sub-identity) anchors the whole block as a distinct portfolio surface within the card. */
+  /* Track record — portfolio-style grid of anonymised career-wide capability records, sits INSIDE a partner-panel card (currently only Senior Advisory) so it's tied to that shape's active tab and hides with it when other tabs are picked. Card 1 covers current engagements under NDA; cards 2-6 cover broader career capability so a reader sees range, not just the last two mandates. Left charcoal-blue bar (matches Senior Advisory's cool sub-identity) anchors the whole block as a distinct portfolio surface within the card. */
   .partnership-callout .partner-panel .selected-engagements {
     margin-top: 8px;
     margin-bottom: 40px;
@@ -4219,9 +4306,14 @@
     letter-spacing: 0.1px;
   }
   .partnership-callout .partner-panel .selected-engagements-list {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+  @media (max-width: 640px) {
+    .partnership-callout .partner-panel .selected-engagements-list {
+      grid-template-columns: 1fr;
+    }
   }
   .partnership-callout .partner-panel .selected-engagement {
     background: rgba(255, 255, 255, 0.09);
@@ -5195,16 +5287,32 @@
         </div>
 
         <div class="selected-engagements">
-          <h4 class="selected-engagements-title">Selected engagements</h4>
-          <p class="selected-engagements-note">(Anonymised per standard confidentiality &middot; each engagement processed under NDA)</p>
+          <h4 class="selected-engagements-title">Track record</h4>
+          <p class="selected-engagements-note">(Anonymised per standard confidentiality)</p>
           <div class="selected-engagements-list">
             <div class="selected-engagement">
               <div class="selected-engagement-meta">Consulting &middot; Global &middot; Healthcare</div>
-              <div class="selected-engagement-body">Stakeholder research validation &middot; Native Korean primary source verification &amp; correction</div>
+              <div class="selected-engagement-body">Stakeholder research validation &middot; Native Korean primary source verification &middot; Patient advocacy outreach and survey calibration</div>
             </div>
             <div class="selected-engagement">
-              <div class="selected-engagement-meta">Consulting &middot; Global &middot; Healthcare</div>
-              <div class="selected-engagement-body">Patient advocacy group outreach &middot; Strategic cross-cultural survey invitation calibration &amp; delivery</div>
+              <div class="selected-engagement-meta">Commercial &middot; Portfolio and sales enablement</div>
+              <div class="selected-engagement-body">Kit and service (NGS) selection &middot; Supplier negotiation &middot; B2B partnerships &middot; Technical lead for sales (study design, training)</div>
+            </div>
+            <div class="selected-engagement">
+              <div class="selected-engagement-meta">Strategy &middot; Planning and team leadership</div>
+              <div class="selected-engagement-body">Strategic sales planning &middot; Data integration (Power BI + LIMS) &middot; Financial and price planning &middot; People management</div>
+            </div>
+            <div class="selected-engagement">
+              <div class="selected-engagement-meta">Validation &middot; Proficiency testing</div>
+              <div class="selected-engagement-body">ISO 17025 (NGS) &middot; EURL, EMQN and GMI studies &middot; Platform testing (Illumina, Nanopore, Ultima, etc.)</div>
+            </div>
+            <div class="selected-engagement">
+              <div class="selected-engagement-meta">Research &middot; Clinical &middot; Environmental &middot; Food safety</div>
+              <div class="selected-engagement-body">In vivo &amp; in vitro molecular screening (diabetes) &middot; Bacterial and fungal virulence, AMR &middot; Taxonomy &middot; Biodiversity screening</div>
+            </div>
+            <div class="selected-engagement">
+              <div class="selected-engagement-meta">Digital &middot; Quality and data systems</div>
+              <div class="selected-engagement-body">Platform design and installation (LabVantage, SAP, SharePoint, in-house) &middot; Biobank databases &middot; Analysis workflow automation</div>
             </div>
           </div>
 
@@ -5216,6 +5324,9 @@
         <div class="advisory-formats">
           <h4 class="advisory-formats-title">Engagement shapes</h4>
           <div class="advisory-formats-list">
+            <div class="advisory-formats-group">
+              <span class="advisory-formats-group-label">Advisory</span>
+            </div>
             <div class="advisory-format">
               <span class="advisory-format-time">30 min &ndash; 1 hr</span>
               <span class="advisory-format-desc">Discovery call &middot; goals, fit, direction</span>
@@ -5226,14 +5337,56 @@
             </div>
             <div class="advisory-format">
               <span class="advisory-format-time">Weeks to months</span>
-              <span class="advisory-format-desc">Project mandate with defined scope and deliverables</span>
+              <span class="advisory-format-desc">Project mandate &middot; defined scope and deliverables</span>
             </div>
             <div class="advisory-format">
               <span class="advisory-format-time">Months to years</span>
-              <span class="advisory-format-desc">Retainer or ongoing partnership</span>
+              <span class="advisory-format-desc">Retainer &middot; fixed monthly, minimum 3 months</span>
+            </div>
+            <div class="advisory-formats-group">
+              <span class="advisory-formats-group-label">Operating roles</span>
+              <span class="advisory-formats-group-sub">invoiced monthly</span>
+            </div>
+            <div class="advisory-format">
+              <span class="advisory-format-time">1&ndash;2 days a week &middot; 6 months+</span>
+              <span class="advisory-format-desc">Fractional &middot; ongoing partnership slice</span>
+            </div>
+            <div class="advisory-format">
+              <span class="advisory-format-time">3&ndash;4 days a week &middot; 3 months+</span>
+              <span class="advisory-format-desc">Part-time interim &middot; leadership gap fill</span>
+            </div>
+            <div class="advisory-format">
+              <span class="advisory-format-time">Fixed period &middot; 3 months+</span>
+              <span class="advisory-format-desc">Full-time interim &middot; full load for a defined window</span>
             </div>
           </div>
           <p class="advisory-formats-note"><span class="advisory-formats-note-label">Contract</span> Open across engagement levels and contract forms. NDA on request.</p>
+        </div>
+        <div class="advisory-how-start">
+          <h4 class="advisory-how-start-title">How we start</h4>
+          <ol class="advisory-how-start-list">
+            <li class="advisory-how-start-step">
+              <span class="advisory-how-start-num">1</span>
+              <div class="advisory-how-start-body">
+                <span class="advisory-how-start-label">A short call</span>
+                <span class="advisory-how-start-desc">Your question, and whether it fits</span>
+              </div>
+            </li>
+            <li class="advisory-how-start-step">
+              <span class="advisory-how-start-num">2</span>
+              <div class="advisory-how-start-body">
+                <span class="advisory-how-start-label">A written quote</span>
+                <span class="advisory-how-start-desc">Scope, deliverables, fee per milestone</span>
+              </div>
+            </li>
+            <li class="advisory-how-start-step">
+              <span class="advisory-how-start-num">3</span>
+              <div class="advisory-how-start-body">
+                <span class="advisory-how-start-label">Kick-off under NDA</span>
+                <span class="advisory-how-start-desc">Directly, or via a consulting firm or expert network</span>
+              </div>
+            </li>
+          </ol>
         </div>
         <a class="service-cta" href="https://card.drsleelifesciences.com/" target="_blank" rel="noopener noreferrer">
           Scope an advisory engagement
