@@ -690,22 +690,37 @@
     font-weight: 700;
     margin-bottom: 10px;
   }
-  .hero-advisory-pulse {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #3B82F6;
-    position: relative;
-    flex-shrink: 0;
-  }
-  .hero-advisory-pulse::after {
+  /* Top edge shimmer bar on the combined SA card — thin animated gold gradient that frames the whole card as "on mandate" live engagement. Different metaphor from the nested substrip's point pulse (DEMO LIVE), so the two live signals no longer compete on the same visual axis. */
+  .hero-advisory-card.hero-combined::after {
     content: '';
     position: absolute;
-    inset: -3px;
-    border-radius: 50%;
-    background: #3B82F6;
-    opacity: 0.45;
-    animation: heroPulse 2s ease-out infinite;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-image: linear-gradient(
+      90deg,
+      rgba(197, 181, 154, 0.25) 0%,
+      rgba(197, 181, 154, 0.25) 35%,
+      rgba(240, 220, 180, 0.95) 50%,
+      rgba(197, 181, 154, 0.25) 65%,
+      rgba(197, 181, 154, 0.25) 100%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: heroMandateShimmer 4.5s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 3;
+  }
+  @keyframes heroMandateShimmer {
+    0% { background-position: -50% 0; }
+    100% { background-position: 150% 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-advisory-card.hero-combined::after {
+      animation: none;
+      background-position: 50% 0;
+    }
   }
   .hero-advisory-name {
     font-family: var(--serif);
@@ -4936,10 +4951,7 @@
         <div class="hero-side-cards">
         <article class="hero-advisory-card hero-combined">
           <a href="#partnership" class="hero-advisory-main" aria-label="Active senior advisory engagement; see selected engagements on the Partnership page">
-            <span class="hero-advisory-tag">
-              <span class="hero-advisory-pulse" aria-hidden="true"></span>
-              On mandate
-            </span>
+            <span class="hero-advisory-tag">On mandate</span>
             <h3 class="hero-advisory-name">Senior Advisory</h3>
             <ol class="hero-journey-steps" aria-label="Practice areas covered by every advisory engagement">
               <li class="hero-journey-step">
