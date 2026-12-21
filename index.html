@@ -966,20 +966,22 @@
     line-height: 1;
     font-weight: 400;
   }
-  /* Scope chip in warm terracotta matching the Sense 2026 section's "Come on in" card and journey icons (#E29472). Breaks from the SA Digital chip's steel-blue on purpose: the chip now visually belongs to the Sense 2026 brand family, signaling "this nested card leads into the Sense 2026 build" while the breadcrumb arrow still ties it to the SA Digital scope above. */
+  /* Scope chip as a corner tag — absolute positioned in the top-right of the nested mini-card. Warm terracotta (#E29472, matching the Sense 2026 section's palette) stands on its own as a scope label rather than sitting inline with the status line. Reads as a "category tag" that belongs to this sub-card. */
   .hero-substrip-scope-chip {
+    position: absolute;
+    top: 10px;
+    right: 12px;
     display: inline-block;
-    padding: 2px 7px;
+    padding: 3px 9px;
     background: #E29472;
     border-radius: 999px;
     font-size: 8px;
     font-weight: 700;
     color: #FFFFFF;
-    letter-spacing: 0.6px;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
-    vertical-align: middle;
     box-shadow: 0 1px 2px rgba(168, 94, 61, 0.32);
-    margin-right: 2px;
+    z-index: 2;
   }
   /* Chevron-shape journey pills — right-pointing arrow pills using clip-path, in the Sense 2026 terracotta family. Classic workflow stepper visual: each step is a button whose shape itself indicates forward progression. Different shape from SA's round chips above reinforces the sub-category distinction. */
   .hero-substrip-journey {
@@ -4970,9 +4972,9 @@
           </a>
 
           <a href="#sense-2026" class="hero-advisory-substrip" aria-label="Sense 2026, active digital infrastructure build; agentic AI workspace for life-science teams">
+            <span class="hero-substrip-scope-chip">Digital</span>
             <span class="hero-pilot-tag">
               <span class="hero-substrip-breadcrumb" aria-hidden="true">&#x21B3;</span>
-              <span class="hero-substrip-scope-chip">Digital</span>
               <span class="hero-pilot-pulse" aria-hidden="true"></span>
               Demo live
             </span>
